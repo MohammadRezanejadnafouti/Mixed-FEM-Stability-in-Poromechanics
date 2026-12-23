@@ -17,19 +17,23 @@ In the incompressible limit, compatible displacement and pressure spaces are imp
 
 ## Repository structure
 
+The files are organized in the repository root.
+
 ```text
-Terzaghi-Uniform-Load/
-    FEniCSx/
-        terzaghi_uniform_load_q2q1_fenicsx.py
-        terzaghi_uniform_load_q1q1_fenicsx.py
-    Results/
-Oedometer-Undrained-Limit/
-    FEniCSx/
-        oedometer_q4p4_vs_q9p4_fenicsx.py
-    Results/
-README.md
+terzaghi_uniform_load_q2q1_fenicsx.py
+terzaghi_uniform_load_q1q1_fenicsx.py
+oedometer_q4p4_vs_q9p4_fenicsx.py
+q2q1_centerline_pressure.png
+q2q1_pressure_distribution.png
+q1q1_centerline_pressure.png
+q1q1_pressure_distribution.png
+q4p4_vs_q9p4_pressure_profile.png
+q9p4_deformed_mesh.png
+q9p4_pressure_distribution.png
+pressure_profile_ranges.csv
+solver_failure.txt
 results_summary.csv
-.gitignore
+README.md
 ```
 
 ## Experiment 1 — Uniformly loaded Terzaghi-style column
@@ -73,13 +77,13 @@ Here w is the magnitude of the downward applied traction. Depth z is measured do
 
 | Q2–Q1 / Q9P4 | Q1–Q1 / Q4P4 |
 |---|---|
-| ![Q2-Q1 near-undrained pressure profile](Terzaghi-Uniform-Load/Results/q2q1_centerline_pressure.png) | ![Q1-Q1 oscillatory pressure profile](Terzaghi-Uniform-Load/Results/q1q1_centerline_pressure.png) |
+| ![Q2-Q1 near-undrained pressure profile](q2q1_centerline_pressure.png) | ![Q1-Q1 oscillatory pressure profile](q1q1_centerline_pressure.png) |
 
 ### Pressure distributions
 
 | Q2–Q1 | Q1–Q1 |
 |---|---|
-| ![Q2-Q1 pore pressure field](Terzaghi-Uniform-Load/Results/q2q1_pressure_distribution.png) | ![Q1-Q1 alternating pressure bands](Terzaghi-Uniform-Load/Results/q1q1_pressure_distribution.png) |
+| ![Q2-Q1 pore pressure field](q2q1_pressure_distribution.png) | ![Q1-Q1 alternating pressure bands](q1q1_pressure_distribution.png) |
 
 The equal-order solution exhibits pronounced alternating pressure bands along the entire column. Its maximum pressure is about 95% above the nominal load magnitude. The Q2–Q1 result exhibits an overshoot of about 26% near the drained surface but remains close to the reference over most of the depth. The color plots use nodal values with Matplotlib's automatic pcolormesh shading, which extends the color cells slightly beyond the boundary grid; the actual domain is 1 m × 1 m. Each pressure plot has its own color range, so compare the numeric scales as well as the colors.
 
@@ -115,7 +119,7 @@ The source is cellwise constant, alternating sign across the mesh. Because this 
 | Pressure DOF norm | inf (invalid) | 194.936 |
 | Status | **Failed: nonfinite solution** | Finite solution |
 
-![Original pressure profile comparison showing the failed Q4P4 panel and finite Q9P4 panel](Oedometer-Undrained-Limit/Results/q4p4_vs_q9p4_pressure_profile.png)
+![Original pressure profile comparison showing the failed Q4P4 panel and finite Q9P4 panel](q4p4_vs_q9p4_pressure_profile.png)
 
 The left panel is blank because the recorded Q4P4 field contains nonfinite values, not because its pressure is zero or because a valid oscillatory profile was computed. These values are a numerical failure, not a prediction of physically infinite pore pressure. A singular or severely ill-conditioned discrete system is a possible explanation, but the matrix rank, spectrum and PETSc convergence reason were not independently checked. The source code continues to the Q9P4 run after the failed solve; successful script completion therefore does not imply both cases succeeded.
 
@@ -123,9 +127,9 @@ The Q9P4 run returns finite results with a small discrete residual and an oversh
 
 | Q9P4 original and deformed mesh | Q9P4 pressure field |
 |---|---|
-| ![Q9P4 deformed mesh](Oedometer-Undrained-Limit/Results/q9p4_deformed_mesh.png) | ![Q9P4 finite pressure distribution](Oedometer-Undrained-Limit/Results/q9p4_pressure_distribution.png) |
+| ![Q9P4 deformed mesh](q9p4_deformed_mesh.png) | ![Q9P4 finite pressure distribution](q9p4_pressure_distribution.png) |
 
-See the [recorded failed-solve excerpt](Oedometer-Undrained-Limit/Results/solver_failure.txt) and [reported profile ranges](Oedometer-Undrained-Limit/Results/pressure_profile_ranges.csv). Failed output fields remain nonfinite in the summary; they are not replaced with zeros or estimated values.
+See the [recorded failed-solve excerpt](solver_failure.txt) and [reported profile ranges](pressure_profile_ranges.csv). Failed output fields remain nonfinite in the summary; they are not replaced with zeros or estimated values.
 
 ## Running the scripts
 
@@ -134,9 +138,9 @@ Use an existing compatible FEniCSx/DOLFINx Python environment including UFL, Bas
 From the repository root:
 
 ```bash
-python Terzaghi-Uniform-Load/FEniCSx/terzaghi_uniform_load_q2q1_fenicsx.py
-python Terzaghi-Uniform-Load/FEniCSx/terzaghi_uniform_load_q1q1_fenicsx.py
-python Oedometer-Undrained-Limit/FEniCSx/oedometer_q4p4_vs_q9p4_fenicsx.py
+python terzaghi_uniform_load_q2q1_fenicsx.py
+python terzaghi_uniform_load_q1q1_fenicsx.py
+python oedometer_q4p4_vs_q9p4_fenicsx.py
 ```
 
 The scripts generate PNG plots, Gmsh meshes and XDMF/HDF5 output in the working directory. Generated mesh and simulation data are ignored by Git. Keep paired XDMF/HDF5 files together for ParaView. Use caution when inspecting failed output: the nonfinite values are expected in the recorded Q4P4 diagnostic and must not be used as a physical result. Interactive plotting requires a working graphical backend.
