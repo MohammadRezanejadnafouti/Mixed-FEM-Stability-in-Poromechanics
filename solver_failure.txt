@@ -1,0 +1,23 @@
+Recorded output for the perturbed Q4P4 case (selected lines, original numerical values).
+
+Q4P4_Q1Q1
+u degree = 1, p degree = 1
+Nel = 81, geometry nodes = 100, elements per side = 9
+Q4P4 checkerboard source amplitude = 2.000000e-01
+profile time = 1.000000e-08 s at x = 2.222222e-02 m
+profile p/w range at x/L = 0.00: [inf, inf]
+profile p/w range at x/L = 0.25: [inf, inf]
+profile p/w range at x/L = 0.50: [inf, inf]
+profile p/w range at x/L = 0.75: [inf, inf]
+profile p/w range at x/L = 1.00: [inf, inf]
+final pressure range = [inf, inf]
+
+Maximum residual on free DOFs:
+nan
+
+Final time-step displacement and pressure DOF norms:
+inf, inf
+
+The result is a failed numerical solve, not a physically unbounded pressure prediction.
+The blank left panel of the generated comparison figure contains no finite pressure profile.
+The exact algebraic cause (e.g., singularity or extreme ill-conditioning) was not independently diagnosed.
